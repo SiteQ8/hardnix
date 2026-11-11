@@ -1,6 +1,6 @@
-# 🛡️ HardNix — System Hardening Auditor
+# HardNix: System Hardening Auditor
 
-> A comprehensive Linux security auditing tool for red teamers, pentesters, and security engineers.
+> A Linux security auditing tool for red teamers, pentesters, and security engineers.
 
 ![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -12,15 +12,15 @@
 ![HardNix](docs/logo-wordmark.svg)
 #
 
-HardNix performs **107+ automated security checks** across 12 modules and produces a scored, graded report in terminal, JSON, or HTML format. Built for speed, portability, and depth — no dependencies beyond standard Linux tools.
+HardNix performs **107+ automated security checks** across 12 modules and produces a scored, graded report in terminal, JSON, or HTML format. Built for speed, portability, and depth, no dependencies beyond standard Linux tools.
 
 🌐 **[Live Demo Page →](https://siteq8.github.io/hardnix)**
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-### Hero — Live Terminal Output
+### Hero: Live Terminal Output
 ![HardNix terminal animation showing live audit](docs/screenshots/hero.png)
 
 ### 12 Security Modules
@@ -31,21 +31,21 @@ HardNix performs **107+ automated security checks** across 12 modules and produc
 
 ---
 
-## ✨ Features
+## Features
 
 - **12 security modules** covering the entire Linux attack surface
-- **Scoring system** (0–100) with letter grades (A → F)
+- **Scoring system** (0-100) with letter grades (A → F)
 - **Severity levels**: CRITICAL / HIGH / MEDIUM / LOW / INFO
 - **Three output formats**: terminal (colored), JSON, HTML (dark theme)
-- **Zero dependencies** — pure Bash, standard Linux tools only
+- **Zero dependencies**: pure Bash, standard Linux tools only
 - **GTFOBins-aware** SUID/capability detection
 - **Container escape vector** detection (Docker, AppArmor, Seccomp)
-- **Root-aware** — gracefully skips checks requiring root when unprivileged
-- **CI/CD friendly** — exit codes, \`--no-color\`, JSON output
+- **Root-aware**: gracefully skips checks requiring root when unprivileged
+- **CI/CD friendly**: exit codes, \`--no-color\`, JSON output
 
 ---
 
-## 📦 Installation
+## Installation
 
 \`\`\`bash
 git clone https://github.com/siteq8/hardnix.git
@@ -55,7 +55,7 @@ chmod +x hardnix.sh
 
 ---
 
-## 🚀 Usage
+## Usage
 
 \`\`\`bash
 # Full audit (root for complete coverage)
@@ -64,7 +64,7 @@ sudo ./hardnix.sh
 # Run specific modules only
 sudo ./hardnix.sh -m ssh,kernel,users
 
-# Verbose — show passing checks too
+# Verbose: show passing checks too
 sudo ./hardnix.sh -v
 
 # Save JSON report
@@ -73,13 +73,13 @@ sudo ./hardnix.sh -f json -o /tmp/reports
 # Generate HTML report (dark theme, open in browser)
 sudo ./hardnix.sh -f html
 
-# No color — for piping / CI pipelines
+# No color: for piping / CI pipelines
 sudo ./hardnix.sh -n | tee audit.txt
 \`\`\`
 
 ---
 
-## 🔬 Modules
+## Modules
 
 | Module       | Checks | Description |
 |--------------|--------|-------------|
@@ -98,9 +98,9 @@ sudo ./hardnix.sh -n | tee audit.txt
 
 ---
 
-## 📊 Scoring
+## Scoring
 
-HardNix produces a **0–100 score** based on failed check severity:
+HardNix produces a **0-100 score** based on failed check severity:
 
 | Severity | Points Deducted |
 |----------|-----------------|
@@ -111,15 +111,15 @@ HardNix produces a **0–100 score** based on failed check severity:
 
 | Score  | Grade |
 |--------|-------|
-| 90–100 | 🟢 A — Hardened |
-| 75–89  | 🔵 B — Good |
-| 60–74  | 🟡 C — Fair |
-| 40–59  | 🟠 D — Weak |
-| 0–39   | 🔴 F — Critical Risk |
+| 90-100 | 🟢 A: Hardened |
+| 75-89  | 🔵 B: Good |
+| 60-74  | 🟡 C: Fair |
+| 40-59  | 🟠 D: Weak |
+| 0-39   | 🔴 F: Critical Risk |
 
 ---
 
-## 🖥️ Output Examples
+## Output Examples
 
 ### Terminal (default)
 \`\`\`
@@ -132,7 +132,7 @@ HardNix produces a **0–100 score** based on failed check severity:
 
 ━━━  AUDIT SUMMARY  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   Score  : 62 / 100
-  Grade  : C — Fair
+  Grade  : C, Fair
 \`\`\`
 
 ### JSON (\`-f json\`)
@@ -140,7 +140,7 @@ HardNix produces a **0–100 score** based on failed check severity:
 {
   "meta": { "tool": "HardNix", "version": "1.0.0", "hostname": "prod-server" },
   "score": 62,
-  "grade": "C — Fair",
+  "grade": "C, Fair",
   "stats": { "total": 107, "passed": 79, "failed": 22, "warnings": 6 },
   "findings": [
     { "module": "ssh", "id": "S-001", "severity": "CRITICAL",
@@ -155,13 +155,13 @@ A self-contained dark-theme report with severity badges grouped by module, requi
 
 ---
 
-## 🔒 Ethical Use
+## Ethical Use
 
 For **authorized** assessments only. Use on systems you own or have explicit written permission to audit. Never run against systems without authorization.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Open the relevant module in \`modules/\`
 2. Call \`record_check "<module>" "<ID>" "<SEVERITY>" "<STATUS>" "<title>" "<detail>"\`
@@ -169,13 +169,13 @@ For **authorized** assessments only. Use on systems you own or have explicit wri
 
 ---
 
-## 📄 License
+## License
 
-MIT — see [LICENSE](LICENSE)
+MIT, see [LICENSE](LICENSE)
 
 ---
 
-## 🙏 References
+## References
 
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks/)
 - [GTFOBins](https://gtfobins.github.io/)
