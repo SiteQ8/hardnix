@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: network — Network stack hardening checks
+# Module: network - Network stack hardening checks
 
 audit_network() {
   print_section "NETWORK HARDENING"
@@ -17,7 +17,7 @@ audit_network() {
     fi
   }
 
-  # IP forwarding (router behavior — usually bad on workstations/servers)
+  # IP forwarding (router behavior, usually bad on workstations/servers)
   sysctl_net "N-001" "HIGH"   "IPv4 forwarding disabled"                      net.ipv4.ip_forward                     "0"
   sysctl_net "N-002" "HIGH"   "IPv6 forwarding disabled"                      net.ipv6.conf.all.forwarding             "0"
   # Source routing

@@ -116,7 +116,7 @@ audit_crypto() {
     fi
   fi
 
-  # SSL/TLS — check for SSLv2/SSLv3 in common configs
+  # SSL/TLS: check for SSLv2/SSLv3 in common configs
   for conf in /etc/nginx/nginx.conf /etc/apache2/sites-enabled/*.conf /etc/httpd/conf/httpd.conf; do
     [[ -f "$conf" ]] || continue
     if grep -qiE "SSLv2|SSLv3" "$conf" 2>/dev/null; then
@@ -183,7 +183,7 @@ audit_cron() {
     fi
   done
 
-  # Root crontab — check for downloads, wget, curl, base64 (common malware IOCs)
+  # Root crontab: check for downloads, wget, curl, base64 (common malware IOCs)
   local root_cron
   root_cron=$(crontab -l -u root 2>/dev/null || cat /var/spool/cron/crontabs/root 2>/dev/null || echo "")
   if [[ -n "$root_cron" ]]; then

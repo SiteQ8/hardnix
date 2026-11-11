@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: suid — SUID/SGID binary and capabilities audit
+# Module: suid - SUID/SGID binary and capabilities audit
 
 # Known-safe SUID binaries (common, expected)
 EXPECTED_SUID=(

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: fs — Filesystem permissions and mount hardening
+# Module: fs - Filesystem permissions and mount hardening
 
 audit_fs() {
   print_section "FILESYSTEM"

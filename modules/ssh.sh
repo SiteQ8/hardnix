@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: ssh — SSH daemon hardening checks
+# Module: ssh - SSH daemon hardening checks
 
 audit_ssh() {
   print_section "SSH DAEMON"
@@ -81,7 +81,7 @@ audit_ssh() {
     record_check "ssh" "S-013" "LOW" "PASS" "LoginGraceTime acceptable" "LoginGraceTime = ${lgt}s"
   fi
 
-  # Ciphers — flag weak ones
+  # Ciphers: flag weak ones
   local ciphers
   ciphers=$(grep -i "^Ciphers" "$sshd_config" 2>/dev/null | awk '{$1=""; print}' | xargs)
   if echo "$ciphers" | grep -qiE "(arcfour|3des|blowfish|cast|rc4|des)"; then
@@ -92,7 +92,7 @@ audit_ssh() {
       "${ciphers:-<server defaults>}"
   fi
 
-  # MACs — flag weak ones
+  # MACs: flag weak ones
   local macs
   macs=$(grep -i "^MACs" "$sshd_config" 2>/dev/null | awk '{$1=""; print}' | xargs)
   if echo "$macs" | grep -qiE "(md5|sha1[^-]|umac-64[^@])"; then

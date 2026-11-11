@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: kernel — Kernel parameter & memory protection checks
+# Module: kernel - Kernel parameter & memory protection checks
 
 audit_kernel() {
   print_section "KERNEL HARDENING"
@@ -68,12 +68,12 @@ audit_kernel() {
     record_check "kernel" "K-013" "CRITICAL" "WARN" "Cannot read CPU vulnerability status" "$vuln_dir not available"
   fi
 
-  # Kernel version — flag if EOL (basic check)
+  # Kernel version: flag if EOL (basic check)
   local kver
   kver=$(uname -r | cut -d. -f1-2)
   record_check "kernel" "K-014" "LOW" "INFO" "Kernel version: $(uname -r)" "Manually verify kernel is not EOL"
 
-  # /proc/sys/kernel/core_pattern — check for pipe-to-userspace
+  # /proc/sys/kernel/core_pattern: check for pipe-to-userspace
   local core_pattern
   core_pattern=$(cat /proc/sys/kernel/core_pattern 2>/dev/null || echo "unknown")
   if [[ "$core_pattern" == "|"* ]]; then

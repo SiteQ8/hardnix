@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: services — Running services & daemon exposure
+# Module: services - Running services & daemon exposure
 
 audit_services() {
   print_section "SERVICES"

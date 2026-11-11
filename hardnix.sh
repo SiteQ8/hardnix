@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  HardNix — System Hardening Auditor for Red Teamers & Pentesters
-#  https://github.com/YOUR_USERNAME/hardnix
+#  HardNix: System Hardening Auditor for Red Teamers & Pentesters
+#  https://github.com/SiteQ8/hardnix
 # =============================================================================
 
 set -uo pipefail

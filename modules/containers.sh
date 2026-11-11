@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: containers — Docker, namespaces, and container escape vectors
+# Module: containers - Docker, namespaces, and container escape vectors
 
 audit_containers() {
   print_section "CONTAINERS"

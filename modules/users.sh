@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module: users — User account, sudo, and privilege audit
+# Module: users - User account, sudo, and privilege audit
 
 audit_users() {
   print_section "USERS & PRIVILEGES"
@@ -35,7 +35,7 @@ audit_users() {
     record_check "users" "U-003" "HIGH" "PASS" "No shell accounts with locked passwords needing review" ""
   fi
 
-  # Sudoers — NOPASSWD entries
+  # Sudoers: NOPASSWD entries
   local nopasswd
   nopasswd=$(grep -rE "NOPASSWD" /etc/sudoers /etc/sudoers.d/ 2>/dev/null | grep -v "^#" | grep -v "^$" || echo "")
   if [[ -n "$nopasswd" ]]; then
