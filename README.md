@@ -16,6 +16,10 @@ HardNix performs **107+ automated security checks** across 12 modules and produc
 
 🌐 **[Live Demo Page →](https://siteq8.github.io/hardnix)**
 
+## Demo data
+
+The terminal run and the scores on the demo page are hardcoded samples that only show how the tool works. The host in them is fictional. Run `hardnix.sh` on your own system for real results.
+
 ---
 
 ## Screenshots
